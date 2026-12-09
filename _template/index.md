@@ -9,16 +9,18 @@ downloads:
     linux_description: "Linux version:"
 ---
 
-The localization installer supports version of DF 50.10 and newer, including versions 51, 52 and 53.
+The localization installer installs and updates translations for Dwarf Fortress. It downloads the files for the selected language and adds or replaces the necessary files in your game folder.
+
+The installer supports Dwarf Fortress 50.10 and later, including versions 51, 52, and 53.
 Steam, itch.io, classic versions for both Windows and Linux platforms are supported.
 
 Brief instructions on how to install the translation:
 
 - Download the installer, unpack it, execute the `dfint-installer` file.
 - Select ("Open") the game's executable file (`Dwarf Fortress.exe` or `dwarfort`). Alternatively, you can put the `dfint-installer` file into the game's directory, then it will find the game's executable by itself.
-- Choose the translation language, then press "Update".
+- Choose a language, then click the button labeled **Install** or **Update**.
 - Run the game.
-- To update translation or configuration for a newer version of the game, run the installer again (while the game is shut down) then press "Update".
+- To refresh the translation or its configuration after a game update, close the game, reopen the installer, and apply the localization again.
 
 If you have some troubles with the installer (e.g. you are useing Windows 7 or 8), you can use the [package-builder](https://dfint-package-build.streamlit.app){:target="_blank"} instead.
 
