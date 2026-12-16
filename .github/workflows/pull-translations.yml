@@ -23,16 +23,27 @@ jobs:
         cd ..
 
     - name: Pull translations
+      id: pull
       env:
         TX_TOKEN: ${{ secrets.TX_TOKEN }}
       run: |
         ./tx/tx pull --all --use-git-timestamps --minimum-perc 100
         rm -rf ./kk
+        langs=$(
+          git status --porcelain -uall -- '*/index.md' \
+            | cut -c4- \
+            | sed -n 's|^\([^/]*\)/index\.md$|\1|p' \
+            | grep -vx '_template' \
+            | sort -u \
+            | paste -sd, - \
+            | sed 's/,/, /g'
+        )
+        echo "langs=$langs" >> "$GITHUB_OUTPUT"
 
     - name: Create Pull Request
       uses: peter-evans/create-pull-request@v8
       with:
-        title: Update translations of the site
-        commit-message: Update translations of the site
+        title: ${{ steps.pull.outputs.langs != '' && format('Update translations of the site ({0})', steps.pull.outputs.langs) || 'Update translations of the site' }}
+        commit-message: ${{ steps.pull.outputs.langs != '' && format('Update translations of the site ({0})', steps.pull.outputs.langs) || 'Update translations of the site' }}
         author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
         delete-branch: true
